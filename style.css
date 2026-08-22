@@ -1,0 +1,285 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Zen+Antique&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+}
+body {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: url("images/main.jpg") center/cover fixed no-repeat;
+}
+
+body::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 1300vh;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: -1;
+}
+.title {
+  position: absolute;
+  top: 2rem; left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 3s;
+}
+
+.title.active {
+  opacity: 1;
+}
+section.content {
+  position: relative;
+  height: 100vh;
+  margin-bottom: 40rem;
+  z-index: 0;
+}
+.img-wrap {
+  position: absolute;
+  top: 60%; width: 1px; height: 40%;
+  overflow: hidden;
+  opacity: 0;
+  z-index: -1;
+}
+
+.img-wrap.active {
+  width: 40vw;
+  opacity: 1;
+  transition: width 2s ease-out, opacity 1s ease-out;
+}
+
+.img-wrap .img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 40vw; height: 100%;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.6) translateY(50px);
+}
+
+.img-wrap.active .img {
+  transform: scale(1) translateY(0);
+  transition: transform 1s ease-out;
+}
+h2 {
+  position: absolute;
+  top: 40%;
+  font-size: 3rem;
+  letter-spacing: 2px;
+  color: rgba(10, 86, 136, 0.843);
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 3s ease-out;
+}
+
+h2.active {
+  opacity: 1;
+}
+
+h3 {
+  position: absolute;
+  top: 50%;
+  font-size: 2rem;
+  color: #000;
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 2s ease-out;
+}
+
+h3.active {
+  opacity: 1;
+}
+.below-h3-image {
+  display: block;
+  max-width: 90%;
+  width: 400px;
+  margin: 1rem auto;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  object-fit: cover;
+}
+.box29 {
+  margin: 1rem;
+  background: #dcefff;
+  color: #000;
+  max-width: 90%;
+  padding: 20px;
+}
+
+.box29 .box-title {
+  display: inline-block;
+  font-size: 1.2em;
+  background: #5fb3f5;
+  padding: 4px;
+  text-align: center;
+  color: #000;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+}
+.heading-container {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.box4 {
+  position: relative;
+  top: 16rem;
+  left: 35px;
+  width: 900px;
+  height: 70rem;
+  padding: 10% 0;
+  background: #f4f4f4;
+  border-left: solid 30px #5bb7ae;
+  border-radius: 5px;
+  z-index: -3;
+}
+
+.box7 {
+  position: relative;
+  top: 16rem;
+  left: 525px;
+  width: 900px;
+  height: 70rem;
+  padding: 10% 0;
+  background: #f4f4f4;
+  border-right: solid 30px #b75b94;
+  border-radius: 5px;
+  z-index: -3;
+}
+
+/*───────────────────────────────────
+ 10. サムネイルコンテナ（img-container）
+───────────────────────────────────*/
+section.content h3 + .img-container {
+  position: absolute;
+  width: 45%;
+  display: flex;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  margin-top: 9rem;
+  z-index: 0;
+}
+
+section.content:nth-of-type(odd)  .img-container { left: 10%; }
+section.content:nth-of-type(even) .img-container { left: 45%; }
+
+.img-container img {
+  width: 32%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 4px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.img-container img.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.pos-item {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-direction: row-reverse;
+}
+
+.pos-item img {
+  width: clamp(80px, 8vw, 150px);
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pos-item img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.pos-item .caption {
+  font-size: 1rem;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+@media (max-width: 992px) {
+  section.content > h2,
+  section.content > h3,
+  section.content > .img-wrap,
+  section.content > .img-container {
+    position: static !important;
+    top: auto    !important;
+    left: auto   !important;
+  }
+}
+
+@media (max-width: 768px) {
+  section.content {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    margin-bottom: 2rem;
+  }
+  section.content > h2 {
+    order: 1;
+    margin: 1rem 0;
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+  section.content > .img-wrap {
+    order: 2;
+    width: 100%;
+    padding-top: 56.25%;
+    position: relative;
+    margin: 1rem 0;
+    overflow: hidden;
+  }
+  section.content > .img-wrap .img {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    transform: none !important;
+  }
+  section.content > h3 {
+    order: 3;
+    margin: 1rem 0;
+    font-size: 1.1rem;
+    line-height: 1.4;
+  }
+  section.content > .img-container {
+    order: 4;
+    position: static;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+  }
+  .img-container img {
+    flex: 1 1 100%;
+  }
+  .below-h3-image {
+    width: 100%;
+    margin: 0.5rem 0;
+    display: block;
+    margin: 1rem auto;
+    max-width: 100%;
+    z-index: 2;
+  }
+  .pos-item .caption {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .below-h3-image {
+    margin: 0.5rem auto;
+  }
+}
